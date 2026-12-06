@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.qa/
+.jury/
+*.log
+.DS_Store

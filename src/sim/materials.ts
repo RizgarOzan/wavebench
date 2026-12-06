@@ -1,0 +1,73 @@
+import type { MaterialId, MaterialSpec } from './types';
+
+export const MATERIALS: Record<MaterialId, MaterialSpec> = {
+  0: {
+    id: 0,
+    name: 'Free space',
+    shortLabel: 'Air',
+    epsR: 1.0,
+    sigma: 0.0,
+    isPec: false,
+    swatchHex: '#E6EAEE',
+    description: 'Vacuum / air (εr = 1.0, σ = 0 S/m)',
+  },
+  1: {
+    id: 1,
+    name: 'Copper (PEC)',
+    shortLabel: 'Copper',
+    epsR: 1.0,
+    sigma: 5.8e7,
+    isPec: true,
+    swatchHex: '#B45309',
+    description: 'Perfect electric conductor (Ez = 0, full reflection)',
+  },
+  2: {
+    id: 2,
+    name: 'Concrete wall',
+    shortLabel: 'Concrete',
+    epsR: 4.5,
+    sigma: 0.08,
+    isPec: false,
+    swatchHex: '#64748B',
+    description: 'Reinforced concrete (εr = 4.5, σ = 0.08 S/m)',
+  },
+  3: {
+    id: 3,
+    name: 'Drywall',
+    shortLabel: 'Drywall',
+    epsR: 2.4,
+    sigma: 0.015,
+    isPec: false,
+    swatchHex: '#94A3B8',
+    description: 'Interior gypsum partition (εr = 2.4, σ = 0.015 S/m)',
+  },
+  4: {
+    id: 4,
+    name: 'Dielectric glass',
+    shortLabel: 'Glass ε=4',
+    epsR: 4.0,
+    sigma: 0.0,
+    isPec: false,
+    swatchHex: '#0284C7',
+    description: 'Lossless high-index dielectric (εr = 4.0, n = 2.0)',
+  },
+  5: {
+    id: 5,
+    name: 'RF absorber',
+    shortLabel: 'Absorber',
+    epsR: 1.2,
+    sigma: 0.45,
+    isPec: false,
+    swatchHex: '#334155',
+    description: 'Carbon-loaded anechoic foam (εr = 1.2, σ = 0.45 S/m)',
+  },
+};
+
+export const MATERIAL_LIST: MaterialSpec[] = [
+  MATERIALS[1],
+  MATERIALS[2],
+  MATERIALS[3],
+  MATERIALS[4],
+  MATERIALS[5],
+  MATERIALS[0],
+];

@@ -1,0 +1,27 @@
+{
+  "name": "wavebench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 2D Maxwell's equations (FDTD) electromagnetic wave and RF propagation laboratory powered by WebGL2 GPGPU and WebAssembly.",
+  "scripts": {
+    "build:wasm": "asc wasm/fdtd.ts --outFile public/wasm/fdtd.wasm --optimize --noAssert --runtime stub --exportRuntime",
+    "dev": "npm run build:wasm && vite",
+    "build": "npm run build:wasm && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "npm run build:wasm && vitest run",
+    "bench": "npm run build:wasm && npx tsx scripts/benchmark.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "assemblyscript": "^0.27.31",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  }
+}
