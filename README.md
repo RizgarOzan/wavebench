@@ -1,6 +1,11 @@
 # WaveBench
 
+[![CI](https://github.com/RizgarOzan/wavebench/actions/workflows/ci.yml/badge.svg)](https://github.com/RizgarOzan/wavebench/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0b7285)](https://rizgarozan.github.io/wavebench/)
+
 Interactive 2D TMz Maxwell's equations (FDTD) electromagnetic wave and RF propagation workbench running in the browser on WebGL2 `RGBA32F` ping-pong shaders and a 2.10 KB compiled WebAssembly kernel.
+
+**[Launch interactive workbench →](https://rizgarozan.github.io/wavebench/)**
 
 **Measured result (`npm run bench`, Node v24.22.1):** On the default `320x220` grid (70,400 cells, 16-cell Berenger PML), the 2.10 KB WebAssembly FDTD kernel sustains **159.7 MC/s** (**2.06x** faster than the TypeScript `Float32Array` solver, max `|ΔEz| = 3.17e-7`), with **87.1 dB** PML boundary reflection suppression, **0.82%** vacuum wave-speed error against `c0`, and **7/7** numerical physics tests passing.
 
